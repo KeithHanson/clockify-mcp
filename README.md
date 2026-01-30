@@ -83,14 +83,14 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
 }
 ```
 
-#### For Other MCP Clients
+#### For Opencode
 
 ```json
 {
-  "mcpServers": {
+  "mcp": {
     "clockify": {
-      "command": "clockify-mcp-server",
-      "env": {
+      "command": ["uvx", "clockify-mcp-server"]
+      "environment": {
         "CLOCKIFY_API_KEY": "your_api_key_here"
       }
     }
@@ -284,7 +284,7 @@ asyncio.run(main())
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/clockify-mcp-server.git
+git clone https://github.com/KeithHanson/clockify-mcp
 cd clockify-mcp-server
 
 # Create virtual environment
@@ -405,8 +405,8 @@ MIT License - see LICENSE file for details
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/yourusername/clockify-mcp-server/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/clockify-mcp-server/discussions)
+- **Issues**: [GitHub Issues](https://github.com/KeithHanson/clockify-mcp/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/KeithHanson/clockify-mcp/discussions)
 - **Clockify API**: [docs.clockify.me](https://docs.clockify.me/)
 
 ## Changelog
