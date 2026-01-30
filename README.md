@@ -107,6 +107,7 @@ Find all time entries for a specific user.
 - `user_name` (required): Name of the user (partial match, case-insensitive)
 - `start_date` (optional): Start date in YYYY-MM-DD format (default: 30 days ago)
 - `end_date` (optional): End date in YYYY-MM-DD format (default: today)
+- `limit` (optional): Maximum entries to display (default: 50, use 0 for unlimited)
 - `workspace_id` (optional): Workspace ID (default: user's default workspace)
 
 **Example:**
@@ -118,9 +119,10 @@ Find all time entries for John Doe from the last 30 days
 Find all time entries for a specific project.
 
 **Parameters:**
-- `project_name` (required): Name of the project (partial match)
-- `start_date` (optional): Start date in YYYY-MM-DD format
-- `end_date` (optional): End date in YYYY-MM-DD format
+- `project_name` (required): Name of the project (partial match, case-insensitive)
+- `start_date` (optional): Start date in YYYY-MM-DD format (default: 30 days ago)
+- `end_date` (optional): End date in YYYY-MM-DD format (default: today)
+- `limit` (optional): Maximum entries to display (default: 30, use 0 for unlimited)
 - `workspace_id` (optional): Workspace ID
 
 **Example:**
@@ -132,10 +134,11 @@ Show me all time logged to the "Website Redesign" project this month
 Search time entries by description phrase.
 
 **Parameters:**
-- `search_phrase` (required): Phrase to search for
+- `search_phrase` (required): Phrase to search for in descriptions
 - `user_name` (optional): Limit search to specific user
-- `start_date` (optional): Start date in YYYY-MM-DD format
-- `end_date` (optional): End date in YYYY-MM-DD format
+- `start_date` (optional): Start date in YYYY-MM-DD format (default: 30 days ago)
+- `end_date` (optional): End date in YYYY-MM-DD format (default: today)
+- `limit` (optional): Maximum entries to display (default: 50, use 0 for unlimited)
 - `workspace_id` (optional): Workspace ID
 
 **Example:**
@@ -149,9 +152,10 @@ Add a time entry for a specific user.
 **Parameters:**
 - `user_name` (required): Name of the user
 - `description` (required): Description of the work
-- `start_time` (required): Start time in ISO format (YYYY-MM-DDTHH:MM:SS)
-- `end_time` (required): End time in ISO format
+- `start_time` (required): Start time in ISO format (e.g., 2024-01-29T09:00:00)
+- `end_time` (required): End time in ISO format (e.g., 2024-01-29T17:00:00)
 - `project_name` (optional): Project to associate with
+- `task_name` (optional): Task within the project (requires project_name)
 - `billable` (optional): Whether time is billable (default: true)
 - `workspace_id` (optional): Workspace ID
 
@@ -166,6 +170,7 @@ Start a timer for the current user.
 **Parameters:**
 - `description` (required): What you're working on
 - `project_name` (optional): Project to associate with
+- `task_name` (optional): Task within the project (requires project_name)
 - `workspace_id` (optional): Workspace ID
 
 **Example:**
@@ -198,10 +203,11 @@ Show me team members who worked more than 40 hours in any week this month
 ```
 
 ### 8. `find_undertime_users`
-Find users who didn't log minimum hours last week.
+Find users who didn't log minimum hours per week.
 
 **Parameters:**
 - `hours_threshold` (optional): Minimum hours threshold (default: 20)
+- `weeks` (optional): Number of weeks to analyze (default: 1)
 - `workspace_id` (optional): Workspace ID
 
 **Example:**
